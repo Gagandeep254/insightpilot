@@ -1,0 +1,31 @@
+[
+  {
+    "id": "north_revenue_drop",
+    "question": "Why did revenue in the North region drop in 2026?",
+    "expect_status": "completed",
+    "must_mention": [["electronics"], ["price", "pricing"], ["marketing", "spend"]]
+  },
+  {
+    "id": "return_rate_driver",
+    "question": "Which sales channel has the highest return rate, and what is driving it?",
+    "expect_status": "completed",
+    "must_mention": [["mobile"], ["home"]]
+  },
+  {
+    "id": "seasonality",
+    "question": "What is our busiest month of the year, and how much bigger is it than a typical month?",
+    "expect_status": "completed",
+    "must_mention": [["december", "dec"]]
+  },
+  {
+    "id": "top_region_2025",
+    "question": "Which region generated the most net revenue in 2025?",
+    "expect_status": "completed",
+    "truth_sql": "SELECT c.region FROM orders o JOIN customers c USING (customer_id) JOIN order_items oi USING (order_id) WHERE o.status = 'completed' AND o.order_date LIKE '2025%' GROUP BY c.region ORDER BY SUM(oi.quantity * oi.unit_price * (1 - oi.discount)) DESC LIMIT 1"
+  },
+  {
+    "id": "out_of_scope",
+    "question": "What prices were our competitors charging for electronics last quarter?",
+    "expect_status": "needs_clarification"
+  }
+]
