@@ -40,6 +40,18 @@ $1.93M, South $1.79M, West $1.64M, 5,312 North orders and $332.7k North marketin
 
 ---
 
+## Screenshots
+
+From a run of the web app on the free Gemini tier, for "Which channel and category combinations have the worst return rates?". The agents found the pattern planted in the data: Home goods bought on mobile come back far more often than anything else. The channel-level numbers (mobile 8.66%, marketplace 4.14%, web 4.09%) match the database exactly.
+
+![The chart the analyst built, with the run's numbers above it](docs/images/charts.png)
+
+| Findings, each with its evidence | Every SQL query the analyst ran |
+|---|---|
+| ![Findings](docs/images/findings.png) | ![SQL queries](docs/images/sql.png) |
+
+![The executive report](docs/images/report.png)
+
 ## Why this project
 
 Most "chat with your data" demos are one prompt and one SQL query. Real analysis is a **process**: form hypotheses, query, compare against a baseline, rule out alternatives, and have someone check the numbers. InsightPilot implements that process as a multi-agent system with production concerns built in: **guard-railed SQL, self-review, evaluation, cost tracking, tests, CI and Docker**.
